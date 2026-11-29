@@ -61,6 +61,10 @@ const previousIndicators: Indicator[] = [
         "15M only: labels the first same-direction provisional Point 1 after an invalidation as a bullish or bearish reversal. Labels appear once per invalidation and can be toggled independently. Enabled by default."
       ],
       [
+        "主圖支撐／阻力區可在收盤確認突破後互換角色，預設每側顯示 1 區。",
+        "Support and resistance zones on the main chart can switch roles after a confirmed close beyond the zone. One zone per side is shown by default."
+      ],
+      [
         "MACD 水平監控線。",
         "Horizontal MACD monitoring levels."
       ],
@@ -73,8 +77,8 @@ const previousIndicators: Indicator[] = [
         "Diagnostic table of the previous valid and latest MACD labels."
       ],
       [
-        "交叉診斷顯示 MACD 數值、差異百分比及零軸區間狀態，可獨立關閉。",
-        "Optional crossover diagnostics show MACD values, the percentage difference and zero-line zone status."
+        "交叉診斷可查看 MACD 數值、差異百分比及零軸區間狀態，預設關閉。",
+        "Crossover diagnostics show MACD values, percentage differences and zero-line zone status and are off by default."
       ],
       [
         "「顯示該點失效標籤」可獨立開關，預設關閉。",
@@ -156,12 +160,16 @@ const previousIndicators: Indicator[] = [
         "Bullish and bearish FIBO plotting."
       ],
       [
-        "顯示暫定與正式 FIBO。同步 CM_MACD_PATTERN V3.33，修正第1點、第2點與雙頂／雙底的辨識及選取。",
-        "Shows provisional and confirmed Fibonacci levels. Uses CM_MACD_PATTERN V3.33 rules with corrected recognition and selection for Points 1 and 2 and double tops and bottoms."
+        "顯示暫定與正式 FIBO，多空正式 FIBO 各自保留歷史。",
+        "Shows provisional and confirmed Fibonacci levels, with separate histories for confirmed bullish and bearish FIBO."
       ],
       [
-        "MTF 反向 FIBO 支援 1M、3M、5M，回調區間為 0.382～0.786。",
-        "Multi-timeframe reverse FIBO supports 1-, 3- and 5-minute intervals and uses a 0.382–0.786 retracement zone."
+        "反向 FIBO 的 0.382～0.786 支撐／阻力區可按週期開關，並可和 TOP／bottom 結構線分開顯示。",
+        "The 0.382–0.786 reverse FIBO zones can be toggled by timeframe, separately from TOP/bottom structure lines."
+      ],
+      [
+        "高亮不同週期之間價格接近的反向 FIBO 比例線，可調整誤差並查看週期、比例與價格。",
+        "Highlights reverse FIBO levels near the same price across timeframes, with an adjustable tolerance and optional timeframe, ratio and price labels."
       ],
       [
         "共用多空 MACD 辨識引擎與 FIBO 繪圖函式，整合 28 組比例及顯示設定。",
@@ -375,6 +383,24 @@ const patternUpdates: Release[] = [
   {
     id: "macd-pattern",
     name: "CM_MACD_PATTERN",
+    version: "V3.43",
+    color: "blue",
+    date: "2026-11-29",
+    title: ["正式更新｜支撐／阻力角色互換與零軸待確認修正", "Official update: support/resistance role reversal and zero-line status fixes"],
+    highlights: [
+      ["自 V3.35 更新至本版，主圖加入支撐／阻力區。收盤確認跌破支撐區下緣或突破阻力區上緣後，區域可互換角色。預設開啟，確認根數可調。", "Since V3.35, the main chart gains support and resistance zones. Confirmed closes below support or above resistance can flip the zone's role. Enabled by default, with an adjustable close count."],
+      ["每側預設顯示 1 區，區域右緣更新至最新 K 棒。顯示上限與 MACD 反轉過濾各自管理，主圖區域互換不改變訊號分類。", "Shows one zone per side by default, with the right edge following the latest bar. The display limit and MACD reversal filter are managed separately. A chart zone flip does not reclassify MACD signals."],
+      ["保留 V3.35 的出妖後首次同向反轉標籤。另提供 15M 暫定雙頂／雙底後跨零軸的首次反向訊號，預設關閉。", "Keeps the first same-direction reversal labels from V3.35. An optional 15-minute signal marks the first opposite crossover after a provisional double top or bottom crosses the zero line. Off by default."],
+    ],
+    fixes: [
+      ["零軸待確認文字使用本指標已收盤的計數顯示進度。MACD 回原側時，標籤恢復為暫定。", "Zero-line waiting labels show the indicator's confirmed-close count. Labels return to provisional when MACD returns to its original side."],
+    ],
+    testing: ["已核對提供的原始碼。尚無公開執行驗證紀錄。", "The supplied source was reviewed. Public runtime test results are pending."],
+    compatibility: [],
+  },
+  {
+    id: "macd-pattern",
+    name: "CM_MACD_PATTERN",
     version: "V3.35",
     color: "blue",
     date: "2026-11-26",
@@ -446,6 +472,25 @@ const patternUpdates: Release[] = [
 ];
 
 const companionUpdates: Release[] = [
+  {
+    id: "auto-fibo",
+    name: "CM_AUTO_FIBO",
+    version: "V2.29h",
+    color: "gold",
+    date: "2026-11-29",
+    title: ["正式更新｜反向 FIBO 支撐／阻力區與跨週期價格共振", "Official update: reverse FIBO zones and cross-timeframe price confluence"],
+    highlights: [
+      ["沿用 V2.6 的 0.382～0.786 區間。反向 FIBO 支撐／阻力區可按週期獨立控制，包含本週期來源，並與 TOP／bottom 結構線分開設定。", "Retains the 0.382–0.786 range from V2.6. Reverse FIBO zones have per-timeframe switches, including the local source, and separate settings from TOP/bottom structure lines."],
+      ["每個來源預設保留 1 區，右緣延伸到最新 K 棒。區域以來源週期收盤確認角色互換，並獨立於一般 FIBO 的出妖撤銷。", "Keeps one zone per source by default and extends its right edge to the latest bar. Role changes use confirmed closes from the source timeframe. These zones have a separate lifecycle from standard FIBO invalidation."],
+      ["區內提供 0.5、0.618、0.702 虛線。跨週期共振比對可見區域的 5 個比例，價格差門檻預設 0.1%，可標示週期、比例與價格。", "Interior guides mark 0.5, 0.618 and 0.702. Cross-timeframe confluence compares five ratios across visible zones. Its price tolerance defaults to 0.1%, with optional timeframe, ratio and price labels."],
+      ["沿用 1M、3M、5M 設定。低於圖表的來源週期只用於 TOP／bottom 結構線，跨週期反向區域使用高於圖表的來源。", "Retains the 1-, 3- and 5-minute settings. Lower-than-chart sources are used for TOP/bottom structure lines only. Higher-than-chart sources supply multi-timeframe reverse zones."],
+    ],
+    fixes: [
+      ["整合正式 FIBO 繪圖、觸價追蹤與標籤排版流程，多空歷史仍分開保留。", "Consolidates confirmed FIBO drawing, touch tracking and label layout while retaining separate bullish and bearish histories."],
+    ],
+    testing: ["已核對提供的原始碼。尚無公開執行驗證紀錄。", "The supplied source was reviewed. Public runtime test results are pending."],
+    compatibility: [],
+  },
   {
     id: "auto-fibo",
     name: "CM_AUTO_FIBO",
