@@ -237,8 +237,8 @@ const previousIndicators: Indicator[] = [
     ],
     "features": [
       [
-        "5M／15M／1H／4H／1D 五週期監控。",
-        "Monitor 5M, 15M, 1H, 4H and 1D."
+        "1M／3M／5M／15M／1H／4H／1D 七週期監控。",
+        "Monitors seven timeframes: 1M, 3M, 5M, 15M, 1H, 4H and 1D."
       ],
       [
         "前一次有效 MACD 標籤。",
@@ -257,8 +257,8 @@ const previousIndicators: Indicator[] = [
         "Provisional pattern alerts."
       ],
       [
-        "15M 上漲／下跌反轉警報與 PATTERN V3.35 標籤同步。兩個方向可各自設鬧鐘，於 15M K 棒收盤確認後觸發，每次出妖僅通知一次。",
-        "15M bullish and bearish reversal alerts match PATTERN V3.35 labels. Each direction can be configured separately and triggers at a confirmed 15M close, once per invalidation."
+        "15M 上漲／下跌反轉警報可各自建立，於 15M K 棒收盤確認後觸發，每次出妖僅通知一次。",
+        "15M bullish and bearish reversal alerts can be configured separately and trigger at a confirmed 15M close, once per invalidation."
       ],
       [
         "多空出妖警報。",
@@ -283,6 +283,10 @@ const previousIndicators: Indicator[] = [
       [
         "圖表與跨週期辨識同步 V3.31 的暫定第1點等待規則。雙頂／雙底相似度可調，預設 8%。",
         "Chart and multi-timeframe recognition use the V3.31 provisional Point 1 waiting rule. Double-top and double-bottom similarity is adjustable and defaults to 8%."
+      ],
+      [
+        "圖表與跨週期辨識共用零軸確認及交叉點資料處理，精簡多空正式、暫定型態和出妖判斷流程。",
+        "Chart and multi-timeframe recognition share zero-line confirmation and crossover record handling. Bullish and bearish pattern and invalidation logic is consolidated."
       ]
     ],
     "sections": [
@@ -472,6 +476,23 @@ const patternUpdates: Release[] = [
 ];
 
 const companionUpdates: Release[] = [
+  {
+    id: "macd-alerts",
+    name: "CM_MACD_ALERTS",
+    version: "V2.16",
+    color: "green",
+    date: "2026-11-29",
+    title: ["正式更新｜重整多空辨識與七週期共振流程", "Official update: consolidated MACD recognition and seven-timeframe confluence"],
+    highlights: [
+      ["相較 V2.8，合併多空正式型態、暫定型態和正式出妖的重複流程，各方向仍保留獨立的追蹤狀態。", "Compared with V2.8, consolidates duplicated bullish and bearish logic for confirmed patterns, provisional patterns and confirmed invalidations, with separate state for each direction."],
+      ["圖表與跨週期辨識共用零軸確認、交叉點資料處理及標籤排序規則。", "Chart and multi-timeframe recognition share zero-line confirmation, crossover record handling and label ranking."],
+      ["整合七個來源週期的同向共振統計，沿用 1M／3M／5M／15M／1H／4H／1D 的監控順序。", "Consolidates directional confluence aggregation across the existing seven timeframes, in order from 1M, 3M, 5M and 15M to 1H, 4H and 1D."],
+      ["保留 V2.8 的 15M 上漲與下跌反轉獨立警報條件。", "Retains the separate 15M bullish and bearish reversal alert conditions from V2.8."],
+    ],
+    fixes: null,
+    testing: ["已與 V2.8 回測輸出版比對原始碼。TradingView 執行與警報實測待確認。", "Source compared with the V2.8 backtest export. TradingView runtime and live alert checks are pending."],
+    compatibility: [],
+  },
   {
     id: "auto-fibo",
     name: "CM_AUTO_FIBO",
